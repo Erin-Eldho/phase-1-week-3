@@ -1,0 +1,12 @@
+.is-invalid {
+    border: 2px solid red;
+}
+
+.is-valid {
+    border: 2px solid green;
+}
+
+.field-error {
+    display: block;
+    color: red;
+}
