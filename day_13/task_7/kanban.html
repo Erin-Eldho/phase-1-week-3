@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Kanban Board</title>
+        <link rel="stylesheet" href="kanban.css">
+        <script src="kanban.js" defer></script>
+    </head>
+    <body>
+        <main>
+            <h1>Kanban Board</h1>
+            <div class="kanban-board" id="kanban-board">                
+                <section class="column" data-column="todo">
+                    <h2>To Do</h2>
+                    <form class="add-form">
+                        <input type="text" name="card" placeholder="Enter task" required>
+                        <button type="submit">Add</button>
+                    </form>
+                    <div class="card-list" data-column="todo"></div>
+                </section>
+                
+                <section class="column" data-column="progress">
+                    <h2>In Progress</h2>
+                    <form class="add-form">
+                        <input type="text" name="card" placeholder="Enter task" required>
+                        <button type="submit">Add</button>
+                    </form>
+                    <div class="card-list" data-column="progress"></div>
+                </section>
+
+                <section class="column" data-column="done">
+                    <h2>Done</h2>
+                    <form class="add-form">
+                        <input type="text" name="card" placeholder="Enter task" required>
+                        <button type="submit">Add</button>
+                    </form>
+                    <div class="card-list" data-column="done"></div>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>
