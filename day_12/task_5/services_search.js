@@ -66,7 +66,6 @@ function filterServices() {
         if (matches) {
             card.style.display = "";
             visibleCount++;
-
             if (searchTerm !== "") {
                 highlightMatches(card, searchTerm);
             }
@@ -77,12 +76,40 @@ function filterServices() {
     noResults.hidden = visibleCount !== 0;
 }
 
-// Debounce search using keyup
-searchInput.addEventListener("keyup", function () {
+// Update the URL with the current search term
+function updateURL() {
+    const url = new URL(window.location.href);
+    const searchTerm = searchInput.value.trim();
+
+    if (searchTerm) {
+        url.searchParams.set("q", searchTerm);
+    } else {
+        url.searchParams.delete("q");
+    }
+    if (url.href !== window.location.href) {
+        history.pushState(
+            { search: searchTerm },
+            "",
+            url
+        );
+    }
+}
+
+// Restore search from URL
+function restoreSearchFromURL() {
+    const url = new URL(window.location.href);
+    searchInput.value = url.searchParams.get("q") || "";
+    clearButton.hidden = searchInput.value.length === 0;
+    filterServices();
+}
+
+// Live search using debounce
+searchInput.addEventListener("input", function () {
     clearButton.hidden = searchInput.value.length === 0;
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(function () {
         filterServices();
+        updateURL();
     }, 300);
 });
 
@@ -92,5 +119,15 @@ clearButton.addEventListener("click", function () {
     searchInput.value = "";
     clearButton.hidden = true;
     filterServices();
+    updateURL();
     searchInput.focus();
 });
+
+// Restore previous search when using browser back/forward
+window.addEventListener("popstate", function () {
+    clearTimeout(debounceTimer);
+    restoreSearchFromURL();
+});
+
+// Apply URL search when the page loads
+restoreSearchFromURL();
