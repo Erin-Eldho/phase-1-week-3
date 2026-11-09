@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Live Weather Widget</title>
+        <link rel="stylesheet" href="weather.css">
+        <script src="weather.js" defer></script>
+    </head>
+    <body>
+        <main class="weather-container">
+            <h1>Live Weather</h1>
+            
+            <form id="search-form">
+                <label for="city-input">Search City</label>
+                <div class="search-group">
+                    <input type="text" id="city-input" placeholder="Enter city name" required>
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+
+            <label for="city-select">Select a city</label>
+            <select id="city-select" hidden>
+                <option value="">Select a city</option>
+            </select>
+            <p id="error-message" class="error-message" role="alert"></p>
+
+            <section id="weather-card" aria-live="polite">
+                <div id="loading" class="loading">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-temperature"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                </div>
+
+                <div id="weather-info" hidden>
+                    <h2 id="city-name"></h2>
+                    <p id="weather-description"></p>
+                    <div class="weather-details">
+                        <p>Temperature: <span id="temperature"></span> </p>
+                        <p>Wind Speed: <span id="wind-speed"></span></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
