@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Event Propagation</title>
+    </head>
+    <body>
+        <h1>Event Bubbling and Capturing</h1>
+
+        <!-- Bubbling and capturing -->
+        <h2>1. Bubbling and Capturing</h2>
+        <div id="outer">
+            Outer
+            <div id="middle">
+                Middle
+                <div id="child">
+                    Child
+                </div>
+            </div>
+        </div>
+
+        <!-- stopPropagation -->
+        <h2>2. stopPropagation()</h2>
+        <div id="stop-outer">
+            Outer
+            <div id="stop-middle">
+                Middle
+                <div id="stop-child">
+                    Click Child
+                </div>
+            </div>
+        </div>
+
+        <!-- stopImmediatePropagation -->
+        <h2>3. stopImmediatePropagation()</h2>
+        <button type="button" id="immediate-btn">
+            Click Me
+        </button>
+
+        <!-- preventDefault -->
+        <h2>4. preventDefault()</h2>
+        <form id="demo-form">
+            <input type="text" placeholder="Enter your name">
+            <button type="submit">Submit</button>
+        </form>
+        <a href="https://www.google.com" id="demo-link">
+            Open Google
+        </a>
+
+        <script src="events.js"></script>
+    </body>
+</html>

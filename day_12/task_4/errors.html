@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Custom Errors & Global Handlers</title>
+
+        <style>
+            #error-overlay {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 20px;
+                background-color: #ffdddd;
+                border: 1px solid red;
+                color: #900;
+                z-index: 1000;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Custom Errors & Global Handlers</h1>
+
+        <button id="type-error">Trigger TypeError</button>
+        <button id="range-error">Trigger RangeError</button>
+        <button id="validation-error">Trigger ValidationError</button>
+        <button id="unhandled-error">Trigger Unhandled Error</button>
+        <button id="promise-error">Trigger Unhandled Promise Rejection</button>
+
+        <div id="error-overlay" hidden>
+            <h2>Error Details</h2>
+            <p id="error-message"></p>
+            <button id="close-error">Close</button>
+        </div>
+
+        <script src="errors.js"></script>
+    </body>
+</html>
