@@ -1,0 +1,42 @@
+body {
+    margin: 30px;
+}
+
+main {
+    max-width: 700px;
+    margin: auto;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.product,
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+input {
+    padding: 6px;
+    max-width: 100px;
+}
+
+#coupon {
+    max-width: 160px;
+}
+
+#cart-total {
+    font-weight: bold;
+}

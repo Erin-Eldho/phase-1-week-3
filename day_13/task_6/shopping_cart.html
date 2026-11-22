@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Shopping Cart</title>
+        <link rel="stylesheet" href="shopping_cart.css">
+        <script src="shopping_cart.js" defer></script>
+    </head>
+    <body>
+        <main>
+            <h1>Shopping Cart</h1>
+            <section>
+                <h2>Products</h2>
+                <div class="product">
+                    <span>Laptop - ₹50000</span>
+                    <button type="button" data-name="Laptop" data-price="50000"> Add to Cart </button>
+                </div>
+                <div class="product">
+                    <span>Mouse - ₹1000</span>
+                    <button type="button" data-name="Mouse" data-price="1000"> Add to Cart </button>
+                </div>
+                <div class="product">
+                    <span>Keyboard - ₹2000</span>
+                    <button type="button" data-name="Keyboard" data-price="2000"> Add to Cart </button>
+                </div>
+            </section>
+            <section>
+                <h2>Your Cart</h2>
+                <div id="cart-items"></div>
+                <p id="coupon-message"></p>
+                <p> Total: ₹ 
+                    <span id="cart-total">0</span>
+                </p>
+                <label for="coupon">Coupon Code:</label>
+                <input type="text" id="coupon" placeholder="Enter SAVE10">
+                <button type="button" id="apply-coupon">Apply Coupon</button>
+                <button type="button" id="undo">Undo</button>
+            </section>
+        </main>
+    </body>
+</html>
