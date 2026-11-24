@@ -1,3 +1,4 @@
+const weatherApi = typeof module !== "undefined" && module.exports ? require("./weatherApi") : window.WeatherAPI;
 const DEFAULT_CITY = "Coimbatore";
 const CACHE_DURATION = 10 * 60 * 1000;
 
@@ -68,17 +69,12 @@ async function searchCities(city) {
     citySelect.hidden = true;
     try {
         const url = `${GEOCODING_URL}?name=${encodeURIComponent(city)}&count=5&language=en&format=json`;
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error("Unable to search for cities.");
-        }
-        const data = await response.json();
+        const data = await weatherApi.searchCities(url);
         if (!data.results || data.results.length === 0) {
             weatherInfo.hidden = true;
             throw new Error("No matching cities found.");
         }
         citySelect.innerHTML = '<option value="">Select a city</option>';
-
         data.results.forEach((city) => {
             const option = document.createElement("option");
             option.value = JSON.stringify({
@@ -86,11 +82,7 @@ async function searchCities(city) {
                 latitude: city.latitude,
                 longitude: city.longitude
             });
-            option.textContent = [
-                city.name,
-                city.admin1,
-                city.country
-            ].filter(Boolean).join(", ");
+            option.textContent = [city.name, city.admin1, city.country].filter(Boolean).join(", ");
             citySelect.appendChild(option);
         });
         citySelect.hidden = false;
@@ -108,7 +100,6 @@ async function fetchWeather(city) {
         const cachedData = sessionStorage.getItem(cacheKey);
         if (cachedData) {
             const cached = JSON.parse(cachedData);
-
             if (Date.now() - cached.timestamp < CACHE_DURATION) {
                 displayWeather(city.name, cached.data);
                 return;
@@ -123,11 +114,8 @@ async function fetchWeather(city) {
             timezone: "auto"
         });
 
-        const response = await fetch(`${WEATHER_URL}?${params}`);
-        if (!response.ok) {
-            throw new Error("Unable to fetch weather data.");
-        }
-        const data = await response.json();
+        const data = await weatherApi.getWeather(`${WEATHER_URL}?${params}`);
+
         if (!data.current) {
             throw new Error("Weather data is unavailable.");
         }
@@ -149,12 +137,9 @@ async function fetchWeather(city) {
 function displayWeather(city, data) {
     hideLoading();
     cityName.textContent = city;
-    temperature.textContent =
-        `${data.temperature_2m} °C`;
-    windSpeed.textContent =
-        `${data.wind_speed_10m} km/h`;
-    weatherDescription.textContent =
-        weatherCodes[data.weather_code] || "Unknown weather condition";
+    temperature.textContent = `${data.temperature_2m} °C`;
+    windSpeed.textContent = `${data.wind_speed_10m} km/h`;
+    weatherDescription.textContent = weatherCodes[data.weather_code] || "Unknown weather condition";
     weatherInfo.hidden = false;
 }
 
@@ -186,4 +171,12 @@ async function initializeWeather() {
     }
 }
 
-initializeWeather();
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+        searchCities,
+        fetchWeather,
+        initializeWeather
+    };
+} else {
+    initializeWeather();
+}
